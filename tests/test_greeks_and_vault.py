@@ -375,4 +375,4 @@ def test_end_to_end_report_generation_public_safe(tmp_path: Path) -> None:
     # Guard against leaking local machine username or absolute home paths
     assert "C:\\Users" not in md_text
     assert "/Users/" not in md_text
-    assert os.getlogin() not in md_text
+    assert (os.environ.get("USER") or os.environ.get("USERNAME") or "") not in md_text
